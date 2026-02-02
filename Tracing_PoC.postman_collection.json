@@ -1,0 +1,71 @@
+{
+    "info": {
+        "_postman_id": "42345678-1234-4321-abcd-1234567890ab",
+        "name": "Distributed Tracing PoC",
+        "description": "Requests for testing distributed tracing across NestJS and Spring Boot services.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Create Order (Trigger Trace)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/create-order?id=order-123",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "create-order"
+                    ],
+                    "query": [
+                        {
+                            "key": "id",
+                            "value": "order-123",
+                            "description": "Optional Tracking ID"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Swagger UI",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/api",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Jaeger UI",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:16686",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "16686"
+                }
+            },
+            "response": []
+        }
+    ]
+}
